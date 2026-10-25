@@ -9,29 +9,28 @@ Installable [Agent Skills](https://agentskills.io/specification) that teach Clau
 | `scisketch-poster` | build or restyle a conference poster |
 | `scisketch-notes` | save notes and notebooks, find what was saved |
 
-The three build skills also know how to build from the user's saved notes (`get_notes_guide`, `list_notebooks`, `get_notebook`, `read_note`, `link_sources`).
+The three build skills also know how to build from the user's saved notes (`list_notebooks`, `get_notebook`, `read_note`, `link_sources`, following `notes-playbook.md`).
 
-## Design: thin skills, one source of truth
+## Design: the skills are the playbooks
 
-The skills do not copy the playbooks. Each one checks the connection (`whoami`), then tells Claude to call the server's guide tool (`get_illustration_guide`, `get_graph_guide`, `get_poster_guide`, `get_notes_guide`). The guides live in `scisketch-server/src/main/resources/mcp/*.md`; editing one updates every user at once, with nothing to reinstall. Update a skill only when a trigger phrase, the setup help, or the notes flow changes.
+The server no longer serves guides (`get_*_guide` tools and `mcp/*.md` were removed on 2026-10-25). Each skill is self-contained: `SKILL.md` has the workflow and the rules that always hold, and `references/` holds the full playbook plus per-feature detail. A skill uploaded to claude.ai on its own therefore works without the other skills.
 
-A skill cannot reach SciSketch by itself. The SciSketch connector must be connected, which the plugin bundles (`plugins/scisketch/.mcp.json`, URL `https://scisketch-client.vercel.app/mcp`; it must equal the server's `OAUTH_ISSUER` + `/mcp`).
+A skill cannot reach SciSketch by itself. The SciSketch connector must be connected, which the plugin bundles (`plugins/scisketch/.mcp.json`, URL `https://scisketch-client.vercel.app/mcp`; it must equal the server's `OAUTH_ISSUER` + `/mcp`). Notes need the `notes:write` permission (reading: `notes:read`) when the user approves the connector.
 
-Saving notes needs the `notes:write` permission when the user approves the connector.
+Trade-offs to know: a client that connects without these skills gets the tools and a few short tips but not the playbooks, and a playbook change reaches users when they update the plugin.
+
+Keeping skills and server in step: run `python3 scripts/check_server.py` after changing server tools. It reads `../scisketch-server` and fails if a skill names a tool that does not exist, a server tool is in no skill, or an option (chart type, palette, graph style argument, PDB style, slide preset, canvas anchor, poster canvas preset, notes scope) is undocumented.
 
 ## Reference files
 
-Each build skill keeps its detail in `references/`, read only when the job needs it (so `SKILL.md` stays short). Every reference names the server guide section it comes from; the guide wins if they disagree.
-
 | Skill | References |
 | :--- | :--- |
-| `scisketch-illustration` | `slides-and-canvas.md` (canvas size, presets, slide settings, revisions), `drawing-and-pen.md` (shapes, pen tool), `proteins-pdb.md` (PDB search, structure and colour styles, camera), `cross-import.md` |
-| `scisketch-graph` | `chart-types-and-settings.md` (13 chart types, every style setting, sizes per destination), `cross-import.md` |
-| `scisketch-poster` | `canvas-and-layout.md`, `styles-and-text.md` (themes, colours, text, borders, images), `diagrams-and-structures.md`, `cross-import.md` |
+| `scisketch-illustration` | `illustration-playbook.md` (the full playbook), `slides-and-canvas.md` (canvas size, the 9 presets, anchors, slide settings, revisions), `drawing-and-pen.md` (shapes, pen tool), `proteins-pdb.md` (PDB search, structure and colour styles, camera), plus the shared files below |
+| `scisketch-graph` | `graph-playbook.md` (13 chart types, every style setting, sizes per destination), plus the shared files |
+| `scisketch-poster` | `poster-playbook.md` (design rules, layout physics, every element setting, 13 canvas presets, build phases), `diagrams-and-structures.md` (pen tool and PDB styles for poster figures), plus the shared files |
+| `scisketch-notes` | `notes-playbook.md` |
 
-`cross-import.md` (graph, slide and upload to illustration or poster) is the same file in all three skills, because a skill uploaded to claude.ai alone must be self-contained; `scripts/package.py` fails if the copies differ. It also fails if a reference is not linked from its `SKILL.md`.
-
-Some facts here are not in the server guides (they come from the tool schemas): the PDB style options, the slide-size presets and the canvas anchors. If a tool's arguments change, update the matching reference; the guides themselves are the better place for them long term.
+Shared files, identical in every skill that carries them (a skill uploaded to claude.ai alone must be self-contained; `scripts/package.py` fails if the copies differ, or if a reference is not linked from its `SKILL.md`): `cross-import.md` (graph, slide and upload to illustration or poster), `graph-playbook.md` (illustration, poster), `notes-playbook.md` (all four), `workspace-and-permissions.md` (finding, organising, permissions, deleting; illustration, graph, poster).
 
 ## Install
 
@@ -59,6 +58,6 @@ Owners: **Organization settings > Plugins & skills > Inventory > Add**, upload `
 
 - Folder name = `name` in the frontmatter; lowercase letters, digits, hyphens; `description` at most 1024 characters.
 - Frontmatter keys only from `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. claude.ai and the Skills API reject other keys (Claude Code-only keys such as `when_to_use` would break the upload).
-- Refer to tools by their plain names (`get_poster_guide`), not `mcp__…` ids, which differ per client.
+- Refer to tools by their plain names (`create_graph`), not `mcp__…` ids, which differ per client.
 - Keep `SKILL.md` under 500 lines.
 - Run `python3 scripts/package.py` (validates, then builds `dist/`) and `claude plugin validate .` before pushing. Bump `version` in `plugin.json` and the skills' `metadata.version` for a release.

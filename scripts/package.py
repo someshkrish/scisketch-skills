@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "scisketch"
 ALLOWED = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+SHARED = {"cross-import.md", "graph-playbook.md", "notes-playbook.md", "workspace-and-permissions.md"}  # same text in every skill that carries it
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 errors = []
 
@@ -59,12 +60,13 @@ for d in skills:
         continue
     body = (d / "SKILL.md").read_text(encoding="utf-8")
     for r in sorted(refs.glob("*.md")):
-        if f"references/{r.name}" not in body:
+        if r.name not in body:
             errors.append(f"{d.name}: references/{r.name} is not linked from SKILL.md")
-        if r.name == "cross-import.md":
-            shared.setdefault(r.read_text(encoding="utf-8"), []).append(d.name)
-if len(shared) > 1:
-    errors.append("references/cross-import.md differs between skills: " + "; ".join(",".join(v) for v in shared.values()))
+        if r.name in SHARED:
+            shared.setdefault(r.name, {}).setdefault(r.read_text(encoding="utf-8"), []).append(d.name)
+for fname, variants in shared.items():
+    if len(variants) > 1:
+        errors.append(f"references/{fname} differs between skills: " + "; ".join(",".join(v) for v in variants.values()))
 
 for f in (ROOT / ".claude-plugin" / "marketplace.json", PLUGIN / ".claude-plugin" / "plugin.json", PLUGIN / ".mcp.json"):
     try:

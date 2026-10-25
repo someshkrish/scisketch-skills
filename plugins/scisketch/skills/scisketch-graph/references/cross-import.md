@@ -1,6 +1,6 @@
 # Moving pictures between graphs, illustrations and posters
 
-Source of truth: the server guides (`get_illustration_guide`, `get_poster_guide`, `get_graph_guide`). If this file disagrees with a guide, the guide wins.
+Source of truth: the playbooks (`illustration-playbook.md`, `poster-playbook.md`, `graph-playbook.md`, in the skills that carry them) and the tool schemas on the server. If this file disagrees with a playbook, the playbook wins; if it disagrees with a tool's own schema, the schema wins.
 
 There is no copy-paste of live objects. Everything crosses as a **picture (a snapshot)**: later edits to the source do not update the destination.
 

@@ -1,6 +1,6 @@
 # Drawing: shapes, text, lines and the pen tool
 
-Source of truth: `get_illustration_guide` (`tools`, `quirks`) and `get_poster_guide` section `diagrams`. If this file disagrees with a guide, the guide wins.
+Source of truth: `illustration-playbook.md` (sections 4 and 7), the `draw_paths` tool schema, and section 4b of the poster playbook. If this file disagrees with a playbook, the playbook wins.
 
 ## Preset shapes: `add_shapes` (up to 25 per call, atomic)
 

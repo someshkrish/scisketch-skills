@@ -4,7 +4,7 @@ description: Save things to the user's SciSketch notes and organise them in note
 license: Proprietary
 compatibility: Requires the SciSketch connector (remote MCP server at https://scisketch-client.vercel.app/mcp) with the notes permission granted.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # SciSketch notes
@@ -13,8 +13,8 @@ Notes are the material a researcher collects while reading: selections from pape
 
 ## Steps
 
-1. **Check the connection.** Call `whoami`. If the SciSketch tools are not available, stop and tell the user to connect SciSketch (claude.ai: Customize > Connectors, add `https://scisketch-client.vercel.app/mcp` and approve; Claude Code: `/mcp`, then authenticate `scisketch`). Saving needs the **notes write** permission; if `add_note` is not available or is refused, tell the user to reconnect and allow it.
-2. **Call `get_notes_guide` once** if you are going to read or search existing notes, and follow its rules for reading.
+1. **Check the connection.** Call `whoami`. If the SciSketch tools are not available, stop and tell the user to connect SciSketch (claude.ai: Customize > Connectors, add `https://scisketch-client.vercel.app/mcp` and approve; Claude Code: `/mcp`, then authenticate `scisketch`). Notes have four permissions: `notes:capture` (append-only, what the browser extension holds), `notes:read`, `notes:write` (includes read and capture; saving and organising need it) and `notes:delete` (separate, normally off). Saving needs `notes:write`: if `add_note` is not available or is refused, tell the user to reconnect and allow it.
+2. **Read `references/notes-playbook.md`** if you are going to read, search or build from existing notes, and follow its rules for reading, citing and untrusted text.
 
 ## Saving a note
 

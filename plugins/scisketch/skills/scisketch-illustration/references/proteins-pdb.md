@@ -1,6 +1,6 @@
 # Protein structures (PDB) on illustrations
 
-Source of truth: the tool descriptions of `render_protein`, `add_protein`, `update_protein` (the illustration guide only says "try a few orientations", so the style options are listed here) and `get_illustration_guide` (`quirks`). If this file disagrees with a tool's own schema, the schema wins.
+Source of truth: the tool schemas of `render_protein`, `add_protein`, `update_protein` and `illustration-playbook.md` (section 7, quirks). The playbook only says "try a few orientations", so the style options are listed here in full. If this file disagrees with a tool's own schema, the schema wins.
 
 ## Workflow
 

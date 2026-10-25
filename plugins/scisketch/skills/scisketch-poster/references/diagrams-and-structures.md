@@ -1,6 +1,6 @@
 # Diagrams, pen drawings and protein structures for a poster
 
-Source of truth: `get_poster_guide` section `diagrams` (4b). If this file disagrees with the guide, the guide wins.
+Source of truth: `poster-playbook.md` section 4b, plus the tool schemas of `draw_paths` and the protein tools. If this file disagrees with the playbook, the playbook wins.
 
 A poster holds only text, pictures and graphs, but **a picture can be a diagram you draw** on an illustration slide and import. Use it for pathways, mechanisms, study designs and timelines, workflows, graphical abstracts, schematics, annotated figures (arrows over a graph), legends, call-to-action panels, protein structures.
 
@@ -13,10 +13,21 @@ A poster holds only text, pictures and graphs, but **a picture can be a diagram 
 
 The illustration skill (`scisketch-illustration`) has the full drawing, pen and protein-style references.
 
-## Pen tool and PDB essentials
+## Pen tool in full (`draw_paths`)
 
-- Pen: draw in a small box and place with `scale` / `x` / `y`; closed strokes take `fill` (`#RRGGBB00` = none), open ones are outlines; keep to a handful of strokes; a pen drawing is a schematic, label it so when accuracy matters.
-- Protein styles (`render_protein`, `add_protein`, `update_protein`): `structureStyle` ribbon (fold), tube, trace, lines, licorice, ball-stick (binding site), vdw, sas, ses, quick-surface, contact-surface (surfaces); `colorStyle` sequence (default), secondary-str, hydrophobicity, temperature, molecule, chain (complexes), element, residue, uniform (+ `overlayColor`); `borderStyle` none/thin/thick; `shadingStyle` flat/toon; `depthShadow`; camera `rotateX/Y/Z`, `zoom`. Cite the PDB id in the caption; label an analog as an analog.
+- Up to 25 strokes per call, layered in order (body first, details after); a stroke with no drawn segment rejects the whole batch.
+- Each stroke is **either** `svgPath` (M L H V C S Q T A Z) **or** `points`: pen anchors in order, each `{x, y}` with optional Bezier handles `inX/inY` (incoming) and `outX/outY` (outgoing) as offsets from that anchor; two anchors without handles make a straight line. `closed: yes` joins the last anchor to the first.
+- Style: `fill` (closed shapes default to soft lavender `#c8c8e8`, open ones to none; `#RRGGBB00` = none), `stroke` (default `#334155`), `strokeWidth` (default 2; 0 = no outline), `opacity`, `dash`.
+- Placement: draw in a small box (for example 0-100) and use `scale`, then `x` / `y`; `group: yes` makes the drawing one movable object.
+- The result is ordinary pen paths the user can reshape in the editor. Keep to a handful of strokes, check with `render_slide`, redraw rather than patch. Draw labels in a later call (z-order is call order). A pen drawing of anatomy or structure is a schematic: label it so when accuracy matters.
+
+## Protein structures in full
+
+1. `search_pdb` (free text, `rows` 1-10), then `get_pdb_entry` (title, method, resolution, molecules and chains, ligands). `search_pdb` is sometimes unreachable: retry later.
+2. `render_protein` (heavy) to look at styles and angles; `size` 256-1600 px, `background` white or transparent.
+3. `add_protein` onto the slide (`slideId`, `x`, `y`, `width`; height follows; default fitted to 480 px). `update_protein` (give `nodeId`) restyles in place keeping position and width. `list_proteins` shows saved ones.
+
+Options, the same on all three: `structureStyle` ribbon (default, the fold), tube, trace, lines, licorice, ball-stick (binding site), vdw, sas, ses, quick-surface, contact-surface (surfaces); `colorStyle` sequence (default rainbow), secondary-str, hydrophobicity, temperature, molecule, chain (complexes), element, residue, uniform (+ `overlayColor` hex); `borderStyle` none, thin, thick; `shadingStyle` flat, toon; `depthShadow` yes/no; camera `rotateX`, `rotateY`, `rotateZ` (-360 to 360) and `zoom` (0.2-5). Ligands are always ball-and-stick. `add_protein` crops to the content, so a structure can be very tall or wide: resize with `update_nodes`. Cite the PDB id in the caption; use and label a named analog when no structure exists for the real protein; never invent an id.
 
 ## Diagram rules
 

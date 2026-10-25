@@ -1,6 +1,6 @@
 # Slides, canvas size and backgrounds
 
-Source of truth: `get_illustration_guide` (sections `tools`, `build`, `quirks`). If this file disagrees with the guide, the guide wins.
+Source of truth: `illustration-playbook.md` (sections 4 to 7) and the tool schemas (`set_slide_size`, `set_slide_background`, ...). If this file disagrees with the playbook, the playbook wins; the preset names and anchors below come from the tool schema.
 
 ## Slide setup order
 
@@ -20,7 +20,7 @@ Scope and content handling:
 - `applyTo`: `all` (default, "Apply to all slides") or `slide` (only `slideId`, which then keeps its own size).
 - `keepContent` says which point of the old canvas the existing objects stay attached to: `top-left` (default, nothing moves, the canvas grows right and down), `top-center`, `top-right`, `middle-left`, `center`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` (content moves by the whole change).
 - **Objects are never scaled or deleted.** Ones that no longer fit lie outside the canvas: check with `render_slide`. That is why you set the size first.
-- The design sizes in the guide (title 30-40 px, body 18-24, labels 14-18, minimum 12, margins 40 px) are for 960 x 672. For a 1920 x 1080 canvas scale them up accordingly and re-check.
+- The design sizes in the playbook (title 30-40 px, body 18-24, labels 14-18, minimum 12, margins 40 px) are for 960 x 672. For a 1920 x 1080 canvas scale them up accordingly and re-check.
 
 ## Background: `set_slide_background`
 
