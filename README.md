@@ -19,6 +19,20 @@ A skill cannot reach SciSketch by itself. The SciSketch connector must be connec
 
 Saving notes needs the `notes:write` permission when the user approves the connector.
 
+## Reference files
+
+Each build skill keeps its detail in `references/`, read only when the job needs it (so `SKILL.md` stays short). Every reference names the server guide section it comes from; the guide wins if they disagree.
+
+| Skill | References |
+| :--- | :--- |
+| `scisketch-illustration` | `slides-and-canvas.md` (canvas size, presets, slide settings, revisions), `drawing-and-pen.md` (shapes, pen tool), `proteins-pdb.md` (PDB search, structure and colour styles, camera), `cross-import.md` |
+| `scisketch-graph` | `chart-types-and-settings.md` (13 chart types, every style setting, sizes per destination), `cross-import.md` |
+| `scisketch-poster` | `canvas-and-layout.md`, `styles-and-text.md` (themes, colours, text, borders, images), `diagrams-and-structures.md`, `cross-import.md` |
+
+`cross-import.md` (graph, slide and upload to illustration or poster) is the same file in all three skills, because a skill uploaded to claude.ai alone must be self-contained; `scripts/package.py` fails if the copies differ. It also fails if a reference is not linked from its `SKILL.md`.
+
+Some facts here are not in the server guides (they come from the tool schemas): the PDB style options, the slide-size presets and the canvas anchors. If a tool's arguments change, update the matching reference; the guides themselves are the better place for them long term.
+
 ## Install
 
 ### Claude Code

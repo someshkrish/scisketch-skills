@@ -1,10 +1,10 @@
 ---
 name: scisketch-graph
-description: Create, restyle or fix a publication-quality chart (column, bar, line, scatter, box, violin, pie, heatmap, dose-response and more) from the user's data in SciSketch, with every style setting of the graph editor. Use when the user wants a graph, plot or chart in SciSketch, has a CSV or dataset to plot, wants an existing SciSketch graph changed, or wants a chart built from numbers in their saved notes. Needs the SciSketch connector.
+description: Create, restyle or fix a publication-quality chart (13 types: column, barh, mean_point, box, violin, scatter, line, pie, heatmap, dose-response and more) from the user's data in SciSketch, with every style setting of the graph editor, then place it on an illustration slide or a poster at the right text size. Use when the user wants a graph, plot or chart in SciSketch, has a CSV or dataset, wants an existing graph changed, or wants a chart from numbers in their saved notes. Needs the SciSketch connector.
 license: Proprietary
 compatibility: Requires the SciSketch connector (remote MCP server at https://scisketch-client.vercel.app/mcp) to be connected.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # SciSketch graphs
@@ -18,6 +18,17 @@ This skill is a thin entry point. The playbook (choosing a chart type, mapping c
 3. **Find the data.** `list_datasets` and `get_dataset_columns` for data already in SciSketch. For new data from the user, `create_dataset` (it needs a sketch id and CSV text). If numbers come from notes, see below.
 4. **Build and look.** `create_graph` (or `update_graph`, which merges with the current style), then `render_graph` and check it against the guide's checklist. Fix and render again. `save_graph_preview` backfills an older graph's preview.
 5. **Place it** only if the user asked: `add_image` puts a graph on an illustration slide, `add_poster_image` on a poster.
+
+## What you can do, and where the details are
+
+Read the reference file for the part of the job you are doing (they sit next to this file; the server guide still wins if they disagree):
+
+| When the job involves | Read |
+| :--- | :--- |
+| Choosing among the 13 chart types, mapping columns, filters, every style setting (fonts, palettes, colours, legend, background, grid), text sizes per destination, what is not available | `references/chart-types-and-settings.md` |
+| Putting the graph on an illustration slide (`add_image`) or a poster (`add_poster_image`), sizes and fonts for each, replacing a placed graph, getting data in from uploads | `references/cross-import.md` |
+
+Ask where the graph will be used before choosing sizes: a poster figure needs much larger text (title 22-24, axis 18-20, tick 16-18) than a slide (14-16 / 12-14 / 11-13) or a paper. Place a graph only after it is finished, since a placed picture cannot be restyled, only replaced.
 
 ## Using the user's notes
 

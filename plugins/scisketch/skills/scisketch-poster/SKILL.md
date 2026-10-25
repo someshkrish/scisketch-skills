@@ -1,10 +1,10 @@
 ---
 name: scisketch-poster
-description: Build, redesign or restyle a scientific conference poster in SciSketch (sections, title banner, text, figures, graphs, canvas size, theme) and render it to check the layout. Use when the user asks for a poster in SciSketch, wants to turn a paper, abstract or notes into a poster, or wants an existing SciSketch poster changed. Also use when a poster should be built from the user's saved notes ("from my notebook"). Needs the SciSketch connector.
+description: Build, redesign or restyle a scientific conference poster in SciSketch: canvas size and presets, section layout, title banner, themes, colours, fonts and borders, graphs, illustration slides, pen drawings and protein structures imported as figures, then render it to check the layout. Use when the user asks for a poster in SciSketch, wants a paper, abstract or notes turned into a poster, or wants an existing poster changed or restyled. Needs the SciSketch connector.
 license: Proprietary
 compatibility: Requires the SciSketch connector (remote MCP server at https://scisketch-client.vercel.app/mcp) to be connected.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # SciSketch posters
@@ -18,6 +18,19 @@ This skill is a thin entry point. The poster playbook (the questions to ask befo
 3. **Create or open.** `create_sketch` (poster) or `list_sketches` for an existing one. To edit, read `get_sketch_outline` and `list_nodes` first and pass the `etag` to every edit; if you get "changed since you read it", re-read and redo.
 4. **Build.** Sections, then text and images, banner last; style with `style_poster` and `style_poster_node`. Figures can be graphs (`create_graph`, then `add_poster_image`) or slides drawn in an illustration.
 5. **Look.** `render_poster` before and after each layout change and judge it against the guide's checklist. If a render fails, stop and report.
+
+## What you can do, and where the details are
+
+Read the reference file for the part of the job you are doing (they sit next to this file; the server guide still wins if they disagree):
+
+| When the job involves | Read | Key tools |
+| :--- | :--- | :--- |
+| Canvas size and presets, section layout and resizing, layout recipes | `references/canvas-and-layout.md` | `set_poster_canvas`, `get_poster_settings`, `add_poster_section`, `resize_poster_sections`, `resize_poster_blocks` |
+| Themes, colours, fonts, text panel, borders, header bars, backgrounds, picture zoom | `references/styles-and-text.md` | `style_poster`, `style_poster_node`, `update_nodes`, `set_poster_background_image`, `add_poster_header`, `attach_poster_caption` |
+| Putting graphs, illustration slides or uploads in a poster; replacing a picture | `references/cross-import.md` | `add_poster_image` (graph, slide or upload), `replaceNodeId`, `create_graph` |
+| Diagrams, pen drawings and protein structures for a poster | `references/diagrams-and-structures.md` | `create_sketch` (illustration), `add_shapes`, `draw_paths`, `add_protein`, `add_poster_image` |
+
+Order: canvas size first (type does not rescale), layout skeleton with the title banner last, graphs and diagrams, text, typography pass, style pass, then `render_poster`. Graph text must be poster-sized (`tickFontSize` 16-18, `axisFontSize` 18-20, `titleFontSize` 22-24): read `get_graph_guide` before creating the poster's graphs. Illustrations and graphs reach the poster as snapshots; refresh a figure with `replaceNodeId`.
 
 ## Using the user's notes
 

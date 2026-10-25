@@ -51,6 +51,21 @@ for d in skills:
     if text.count("\n") > 500:
         errors.append(f"{md}: over 500 lines")
 
+# every reference file must be linked from its SKILL.md, and cross-import.md must be identical everywhere
+shared = {}
+for d in skills:
+    refs = d / "references"
+    if not refs.is_dir():
+        continue
+    body = (d / "SKILL.md").read_text(encoding="utf-8")
+    for r in sorted(refs.glob("*.md")):
+        if f"references/{r.name}" not in body:
+            errors.append(f"{d.name}: references/{r.name} is not linked from SKILL.md")
+        if r.name == "cross-import.md":
+            shared.setdefault(r.read_text(encoding="utf-8"), []).append(d.name)
+if len(shared) > 1:
+    errors.append("references/cross-import.md differs between skills: " + "; ".join(",".join(v) for v in shared.values()))
+
 for f in (ROOT / ".claude-plugin" / "marketplace.json", PLUGIN / ".claude-plugin" / "plugin.json", PLUGIN / ".mcp.json"):
     try:
         json.loads(f.read_text())

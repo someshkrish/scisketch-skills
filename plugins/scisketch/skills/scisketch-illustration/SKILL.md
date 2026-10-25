@@ -1,10 +1,10 @@
 ---
 name: scisketch-illustration
-description: Build, extend or restyle a scientific illustration deck (slides with pathways, diagrams, protein structures, graphs, a title and a closing slide) in the user's SciSketch account. Use when the user asks for a figure, slide deck, schematic, graphical abstract or illustration in SciSketch, wants to continue or fix an earlier SciSketch deck, or builds one from their saved notes ("from my notes", a notebook name). Needs the SciSketch connector.
+description: Build, extend or restyle a scientific illustration deck in the user's SciSketch account: slides with a title and closing slide, canvas size and slide settings, shapes and arrows, custom outlines drawn with the pen tool, protein structures from the PDB (styles, colours, angles), and graphs or other slides placed on a slide. Use when the user asks for a figure, slide deck, schematic, pathway, graphical abstract or protein figure in SciSketch, wants to continue or fix an earlier deck, or builds one from their saved notes. Needs the SciSketch connector.
 license: Proprietary
 compatibility: Requires the SciSketch connector (remote MCP server at https://scisketch-client.vercel.app/mcp) to be connected.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # SciSketch illustration decks
@@ -18,6 +18,19 @@ This skill is a thin entry point. The full playbook (questions to ask, deck stru
 3. **Notes.** If the user mentions their notes, a notebook, or "what I saved" (or asks you to include saved material), do the notes steps below before asking your questions.
 4. **Build and check.** Build with the SciSketch tools, `render_slide` every slide, `lint_slide` it, and fix what it reports. If a render fails, stop and report.
 5. **Save.** Finish with `create_revision` (short name for what changed) before telling the user you are done. To continue earlier work, `list_revisions` and `restore_revision` first instead of rebuilding.
+
+## What you can do, and where the details are
+
+Read the reference file for the part of the job you are doing (they sit next to this file; the server guide still wins if they disagree):
+
+| When the job involves | Read | Key tools |
+| :--- | :--- | :--- |
+| Canvas size, slide presets, backgrounds, adding / duplicating / moving / removing slides, revisions | `references/slides-and-canvas.md` | `set_slide_size`, `set_slide_background`, `add_slide`, `duplicate_slide`, `move_slide`, `rename_slide`, `remove_slide`, `create_revision`, `restore_revision` |
+| Shapes, text, arrows, and custom outlines drawn with the pen | `references/drawing-and-pen.md` | `add_shapes`, `draw_paths`, `update_nodes`, `remove_nodes` |
+| Protein structures: finding a PDB entry and choosing its style, colour and angle | `references/proteins-pdb.md` | `search_pdb`, `get_pdb_entry`, `render_protein`, `add_protein`, `update_protein` |
+| Putting a graph, another slide or an upload on a slide; getting a slide into a poster | `references/cross-import.md` | `add_image` (graph, slide or upload), `create_graph`, `render_graph` |
+
+Set the canvas size and background **before** drawing: resizing never scales objects. For a graph on a slide, finish its styling first (a placed picture can only be replaced) and place it with `add_image` and a `width`, then read `get_graph_guide` for the chart itself. Slides built here can be imported into a poster (`add_poster_image`), so a diagram or protein figure made for a poster is built in this skill's way.
 
 ## Using the user's notes
 

@@ -4,7 +4,7 @@ description: Save things to the user's SciSketch notes and organise them in note
 license: Proprietary
 compatibility: Requires the SciSketch connector (remote MCP server at https://scisketch-client.vercel.app/mcp) with the notes permission granted.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # SciSketch notes
