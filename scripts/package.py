@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate every skill, then build the zips for claude.ai into dist/.
 
+dist/scisketch-demo-pack.zip       everything for demo users (INSTALL.md, both upload paths)
 dist/scisketch-plugin.zip         the whole plugin (Customize > Plugins > Upload plugin)
 dist/skills/<skill-name>.zip      one zip per skill (Customize > Skills > Upload a skill)
 
@@ -93,4 +94,13 @@ with zipfile.ZipFile(dist / "scisketch-plugin.zip", "w", zipfile.ZIP_DEFLATED) a
 for d in skills:
     with zipfile.ZipFile(dist / "skills" / f"{d.name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
         add_tree(z, d, Path(d.name))
-print(f"ok: {len(skills)} skills validated, zips in {dist}")
+# demo pack: one zip to hand to users who cannot reach the (private) repo
+pack = "scisketch-demo-pack"
+with zipfile.ZipFile(dist / f"{pack}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(ROOT / "INSTALL.md", f"{pack}/INSTALL.md")
+    z.write(dist / "scisketch-plugin.zip", f"{pack}/claude-ai/scisketch-plugin.zip")
+    for d in skills:
+        z.write(dist / "skills" / f"{d.name}.zip", f"{pack}/claude-ai/skills/{d.name}.zip")
+    add_tree(z, ROOT / ".claude-plugin", Path(pack) / "claude-code" / "scisketch-skills" / ".claude-plugin")
+    add_tree(z, PLUGIN, Path(pack) / "claude-code" / "scisketch-skills" / "plugins" / "scisketch")
+print(f"ok: {len(skills)} skills validated, zips in {dist} (send {pack}.zip)")
