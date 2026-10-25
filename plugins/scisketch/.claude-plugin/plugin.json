@@ -1,0 +1,9 @@
+{
+  "name": "scisketch",
+  "version": "0.1.0",
+  "description": "Build scientific illustrations, graphs and posters in SciSketch, and build from or save to your notes. Bundles the SciSketch connector.",
+  "author": { "name": "SciSketch" },
+  "homepage": "https://gitlab.com/sciketch/scisketch-skills",
+  "repository": "https://gitlab.com/sciketch/scisketch-skills",
+  "keywords": ["science", "illustration", "poster", "graph", "notes", "research"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "scisketch": {
+      "type": "http",
+      "url": "https://scisketch-client.vercel.app/mcp"
+    }
+  }
+}

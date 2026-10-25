@@ -1,0 +1,15 @@
+{
+  "name": "scisketch",
+  "owner": { "name": "SciSketch" },
+  "metadata": {
+    "description": "Skills that let Claude build SciSketch illustrations, graphs and posters, and work with the notes a researcher collected."
+  },
+  "plugins": [
+    {
+      "name": "scisketch",
+      "source": "./plugins/scisketch",
+      "description": "SciSketch connector plus skills for illustration decks, graphs, posters and notes.",
+      "category": "science"
+    }
+  ]
+}
